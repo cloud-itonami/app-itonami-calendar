@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-calendar-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCalendar",
+  "ontologySha256": "eb848f6cd6a55b5538ecea8e233feafd8b0fc26d5796b6995febfa7f2ef9e602",
+  "ontologyMetadataSha256": "9d73b2c2d94943db8eb0a538de4aa3241d1dcb1cf6424ddf3d8233d00e7f4d2b",
+  "sdkTreeSha256": "1f8b79859578ae672aef48481fc6e3c0da05953692f7a4b3e8036be024133cfa",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "992f81eb6d638935963af17c4a3cd6d9b5868897d1cedc7498ae2292c9b481b0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6fa5e34f2e36573cff4f916aa2ab8bef218ca7468aa61892dfe00d4f37b0279d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "25bb0aa10d98df226b5e43fb74e5d36a8cdb419c7837049cbaee6735c4a8043a"
+    },
+    {
+      "path": "sdk/ontology/actions/assignResourceToEvent.ts",
+      "sha256": "e2a09650c80ccdbd14287244bb7d636066b3a7e0c6d4a92d31d6c2fd15cf9ec7"
+    },
+    {
+      "path": "sdk/ontology/actions/checkEventOverlap.ts",
+      "sha256": "5d95663abd2006e81284ad5dcebbd5a1487129e93884b018e108b922ccab0983"
+    },
+    {
+      "path": "sdk/ontology/actions/createCalendarEvent.ts",
+      "sha256": "810282c39ae656486c308a70b7914da4dc95ea73ce0193549c17db0b942aee25"
+    },
+    {
+      "path": "sdk/ontology/actions/registerValidationRule.ts",
+      "sha256": "3904c665b4f0b74c28edf94eed31f2e54c31ae9aed5ed1a121b4ba1840ce7fed"
+    },
+    {
+      "path": "sdk/ontology/actions/runConformanceTest.ts",
+      "sha256": "9c8f85c83b1875672d67caef0d8540509f777f8e598b62eab45142a4385236e4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "89fb75af85f96042284ef26e238c685bc9480c391fd45a2a3f1f24d4cd4188ec"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6a965605488cc10326334d6c65ded367135e44864b8353c004e78cf7e2759fcf"
+    },
+    {
+      "path": "sdk/ontology/objects/CalendarAttendee.ts",
+      "sha256": "e358bcfb4cbcaf7cd92cce40c656e86cb4021a89821827b6d81d4e94a6618a27"
+    },
+    {
+      "path": "sdk/ontology/objects/CalendarEvent.ts",
+      "sha256": "085aafb549d55c93120422b09cced0db5b3509ffcbea43dfee31c4622e1a773d"
+    },
+    {
+      "path": "sdk/ontology/objects/CalendarResource.ts",
+      "sha256": "89451d06d5787c8e9273846318b3e1b01945a07a01ebb9230b3f135941267970"
+    },
+    {
+      "path": "sdk/ontology/objects/ConformanceTest.ts",
+      "sha256": "d36c2eb5f9549a71947effa3beb726f28e5f8a02ad749521e06c55af0e5eef0a"
+    },
+    {
+      "path": "sdk/ontology/objects/OverlapCheck.ts",
+      "sha256": "372590f15f256f79afcf51f13e344fc026314df2f93011403cbdc3e8fcdb7ac6"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationRule.ts",
+      "sha256": "72b04e8597f74e4feebd568444c9296ffc34b32b0baf315731da419195e71c5f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
