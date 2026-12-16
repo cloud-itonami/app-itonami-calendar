@@ -17,13 +17,16 @@ import type {
 
 export namespace CalendarAttendee {
   export type PropertyKeys =
-    | 'attendeeName'
-    | 'attendeeRole'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isOrganizer'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'responseStatus'
     | 'updatedAt'
     | 'validationDigest';
@@ -36,21 +39,21 @@ export namespace CalendarAttendee {
     /**
      *   property status: active
      *
-     *   display name: 'AttendeeName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attendeeName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttendeeRole'
-     */
-    readonly attendeeRole: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +78,24 @@ export namespace CalendarAttendee {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsOrganizer'
+     */
+    readonly isOrganizer: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface CalendarAttendee extends $ObjectTypeDefinition {
     strictProps: CalendarAttendee.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CalendarAttendee';
-    description: 'An attendee linked to a calendar event, supporting open-schema participant tracking.';
+    description: 'A participant linked to a calendar event, tracked through the open-schema CLJC model.';
     displayName: 'Calendar Attendee';
     icon: {
       type: 'blueprint';
@@ -132,10 +153,10 @@ export interface CalendarAttendee extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentEvent: $ObjectMetadata.Link<CalendarEvent, false>;
@@ -147,21 +168,21 @@ export interface CalendarAttendee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttendeeName'
+       *   display name: 'CanonicalTargetId'
        */
-      attendeeName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttendeeRole'
-       */
-      attendeeRole: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +207,24 @@ export interface CalendarAttendee extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsOrganizer'
+       */
+      isOrganizer: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

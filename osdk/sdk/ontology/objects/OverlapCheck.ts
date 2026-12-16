@@ -17,6 +17,7 @@ import type {
 
 export namespace OverlapCheck {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'checkedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,16 +26,24 @@ export namespace OverlapCheck {
     | 'eventBid'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'overlapMinutes'
     | 'overlaps'
-    | 'rankedInstants'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly comparedEvents: CalendarEvent.ObjectSet;
+    readonly involvedEvents: CalendarEvent.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace OverlapCheck {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OverlapMinutes'
+     */
+    readonly overlapMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Overlaps'
      */
     readonly overlaps: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RankedInstants'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rankedInstants: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface OverlapCheck extends $ObjectTypeDefinition {
     strictProps: OverlapCheck.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OverlapCheck';
-    description: 'A temporal overlap validation record produced by the Kotoba oracle when comparing two events for shared instants.';
+    description: 'A record of an overlap detection between two calendar events, decided by the Kotoba model.kotoba/overlaps? rule.';
     displayName: 'Overlap Check';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface OverlapCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      comparedEvents: $ObjectMetadata.Link<CalendarEvent, true>;
+      involvedEvents: $ObjectMetadata.Link<CalendarEvent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface OverlapCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OverlapMinutes'
+       */
+      overlapMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Overlaps'
        */
       overlaps: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RankedInstants'
+       *   display name: 'RepositoryAnchorId'
        */
-      rankedInstants: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

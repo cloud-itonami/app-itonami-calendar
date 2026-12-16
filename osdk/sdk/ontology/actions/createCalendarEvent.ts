@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createCalendarEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    durationPositive: {
-      displayName: 'DurationPositive';
+    durationMinutes: {
+      displayName: 'DurationMinutes';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,11 +35,11 @@ export namespace createCalendarEvent {
       nullable: false;
       type: 'boolean';
     };
-    endI64: {
-      displayName: 'EndI64';
+    endTimestamp: {
+      displayName: 'EndTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,23 +59,29 @@ export namespace createCalendarEvent {
       nullable: false;
       type: 'string';
     };
-    isoEnd: {
-      displayName: 'IsoEnd';
+    isRecurring: {
+      displayName: 'IsRecurring';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isoStart: {
-      displayName: 'IsoStart';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    startI64: {
-      displayName: 'StartI64';
+    startTimestamp: {
+      displayName: 'StartTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     title: {
       displayName: 'Title';
@@ -92,16 +104,18 @@ export namespace createCalendarEvent {
   };
 
   /**
-   * Create a new bounded calendar event with keyword ID and signed-i64 time coordinates, enforcing positive duration.
+   * Creates a new calendar event with positive duration, validated against Kotoba model invariants.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly durationPositive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly durationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endI64: ActionParam.PrimitiveType<'integer'>;
+    readonly endTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -109,11 +123,13 @@ export namespace createCalendarEvent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isoEnd?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isRecurring?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isoStart?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startI64: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace createCalendarEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new bounded calendar event with keyword ID and signed-i64 time coordinates, enforcing positive duration.
+     * Creates a new calendar event with positive duration, validated against Kotoba model invariants.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createCalendarEvent.Params,
@@ -140,22 +156,24 @@ export namespace createCalendarEvent {
 }
 
 /**
- * Create a new bounded calendar event with keyword ID and signed-i64 time coordinates, enforcing positive duration.
+ * Creates a new calendar event with positive duration, validated against Kotoba model invariants.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [durationPositive]
+ * @param {ActionParam.PrimitiveType<"integer">} [durationMinutes]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} endI64
+ * @param {ActionParam.PrimitiveType<"timestamp">} endTimestamp
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [isoEnd]
- * @param {ActionParam.PrimitiveType<"string">} [isoStart]
- * @param {ActionParam.PrimitiveType<"integer">} startI64
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRecurring]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startTimestamp
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace createCalendarEvent {
 export interface createCalendarEvent extends ActionDefinition<createCalendarEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createCalendarEvent';
-    description: 'Create a new bounded calendar event with keyword ID and signed-i64 time coordinates, enforcing positive duration.';
+    description: 'Creates a new calendar event with positive duration, validated against Kotoba model invariants.';
     displayName: 'Create Calendar Event';
     modifiedEntities: {
       CalendarEvent: {

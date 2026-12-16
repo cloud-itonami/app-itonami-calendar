@@ -15,6 +15,8 @@ export {
   CalendarEvent,
   CalendarResource,
   ConformanceTest,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OverlapCheck,
   ValidationRule,
 } from './ontology/objects.js';

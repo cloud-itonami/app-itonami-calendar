@@ -3,8 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CalendarAttendee } from './CalendarAttendee.js';
 import type { CalendarResource } from './CalendarResource.js';
-import type { OverlapCheck } from './OverlapCheck.js';
 import type { ValidationRule } from './ValidationRule.js';
+import type { OverlapCheck } from './OverlapCheck.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,28 +22,38 @@ import type {
 
 export namespace CalendarEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationPositive'
+    | 'durationMinutes'
     | 'egressPermitted'
-    | 'endI64'
+    | 'endTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isoEnd'
-    | 'isoStart'
-    | 'startI64'
+    | 'isRecurring'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startTimestamp'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly appliedRules: ValidationRule.ObjectSet;
     readonly attendees: CalendarAttendee.ObjectSet;
-    readonly parentCheck: $SingleLinkAccessor<OverlapCheck>;
-    readonly parentRule: $SingleLinkAccessor<ValidationRule>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly resources: CalendarResource.ObjectSet;
+    readonly sourceOverlapCheck: $SingleLinkAccessor<OverlapCheck>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +63,9 @@ export namespace CalendarEvent {
     /**
      *   property status: active
      *
-     *   display name: 'DurationPositive'
+     *   display name: 'DurationMinutes'
      */
-    readonly durationPositive: $PropType['boolean'] | undefined;
+    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +75,9 @@ export namespace CalendarEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EndI64'
+     *   display name: 'EndTimestamp'
      */
-    readonly endI64: $PropType['integer'] | undefined;
+    readonly endTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +99,27 @@ export namespace CalendarEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IsoEnd'
+     *   display name: 'IsRecurring'
      */
-    readonly isoEnd: $PropType['string'] | undefined;
+    readonly isRecurring: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsoStart'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isoStart: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartI64'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startI64: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartTimestamp'
+     */
+    readonly startTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +168,7 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
     strictProps: CalendarEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CalendarEvent';
-    description: 'A nominal calendar event with keyword ID, signed-i64 time coordinates, and bounded duration. At most 8 events per bounded profile.';
+    description: 'A scheduled calendar event with bounded duration, signed-i64 time coordinates, and Kotoba-validated overlap semantics.';
     displayName: 'Calendar Event';
     icon: {
       type: 'blueprint';
@@ -159,21 +177,29 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      appliedRules: $ObjectMetadata.Link<ValidationRule, true>;
       attendees: $ObjectMetadata.Link<CalendarAttendee, true>;
-      parentCheck: $ObjectMetadata.Link<OverlapCheck, false>;
-      parentRule: $ObjectMetadata.Link<ValidationRule, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       resources: $ObjectMetadata.Link<CalendarResource, true>;
+      sourceOverlapCheck: $ObjectMetadata.Link<OverlapCheck, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +209,9 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationPositive'
+       *   display name: 'DurationMinutes'
        */
-      durationPositive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +221,9 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndI64'
+       *   display name: 'EndTimestamp'
        */
-      endI64: $PropertyDef<'integer', 'nullable', 'single'>;
+      endTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +245,27 @@ export interface CalendarEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsoEnd'
+       *   display name: 'IsRecurring'
        */
-      isoEnd: $PropertyDef<'string', 'nullable', 'single'>;
+      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsoStart'
+       *   display name: 'OntologyVerificationState'
        */
-      isoStart: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartI64'
+       *   display name: 'RepositoryAnchorId'
        */
-      startI64: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartTimestamp'
+       */
+      startTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
