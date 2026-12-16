@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace checkEventOverlap {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     checkedAt: {
       displayName: 'CheckedAt';
       multiplicity: false;
@@ -59,17 +65,29 @@ export namespace checkEventOverlap {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    overlapMinutes: {
+      displayName: 'OverlapMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     overlaps: {
       displayName: 'Overlaps';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    rankedInstants: {
-      displayName: 'RankedInstants';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace checkEventOverlap {
   };
 
   /**
-   * Execute the Kotoba oracle overlap check between two events, ranking four instants into the guest domain.
+   * Executes the Kotoba model.kotoba/overlaps? rule between two events and records the result.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly checkedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -105,9 +125,13 @@ export namespace checkEventOverlap {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly overlapMinutes?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly overlaps: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly rankedInstants?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace checkEventOverlap {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the Kotoba oracle overlap check between two events, ranking four instants into the guest domain.
+     * Executes the Kotoba model.kotoba/overlaps? rule between two events and records the result.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: checkEventOverlap.Params,
@@ -132,12 +156,13 @@ export namespace checkEventOverlap {
 }
 
 /**
- * Execute the Kotoba oracle overlap check between two events, ranking four instants into the guest domain.
+ * Executes the Kotoba model.kotoba/overlaps? rule between two events and records the result.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [checkedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -146,15 +171,17 @@ export namespace checkEventOverlap {
  * @param {ActionParam.PrimitiveType<"string">} eventBid
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [overlapMinutes]
  * @param {ActionParam.PrimitiveType<"boolean">} overlaps
- * @param {ActionParam.PrimitiveType<"integer">} [rankedInstants]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface checkEventOverlap extends ActionDefinition<checkEventOverlap.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'checkEventOverlap';
-    description: 'Execute the Kotoba oracle overlap check between two events, ranking four instants into the guest domain.';
+    description: 'Executes the Kotoba model.kotoba/overlaps? rule between two events and records the result.';
     displayName: 'Check Event Overlap';
     modifiedEntities: {
       OverlapCheck: {

@@ -17,6 +17,7 @@ import type {
 
 export namespace CalendarResource {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capacity'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,8 +25,10 @@ export namespace CalendarResource {
     | 'executionMode'
     | 'governanceStatus'
     | 'isAvailable'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceName'
-    | 'resourceType'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace CalendarResource {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace CalendarResource {
     /**
      *   property status: active
      *
-     *   display name: 'ResourceName'
+     *   display name: 'LastUpdated'
      */
-    readonly resourceName: $PropType['string'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResourceType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resourceType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResourceName'
+     */
+    readonly resourceName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CalendarResource extends $ObjectTypeDefinition {
     strictProps: CalendarResource.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CalendarResource';
-    description: 'A bookable resource (room, equipment, or virtual space) that can be linked to events.';
+    description: 'A bookable resource (room, equipment, or virtual space) that can be assigned to calendar events.';
     displayName: 'Calendar Resource';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface CalendarResource extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentEvent: $ObjectMetadata.Link<CalendarEvent, false>;
@@ -151,6 +172,12 @@ export interface CalendarResource extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface CalendarResource extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResourceName'
+       *   display name: 'LastUpdated'
        */
-      resourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResourceType'
+       *   display name: 'OntologyVerificationState'
        */
-      resourceType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResourceName'
+       */
+      resourceName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

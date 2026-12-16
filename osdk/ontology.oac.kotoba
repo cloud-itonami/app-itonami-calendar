@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-calendar")
   (:iri-base "https://itonami.cloud/ns/itonami-calendar#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-calendar/CalendarEvent
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-calendar/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-calendar/entityId)
-    (:required [:itonami-calendar/entityId :itonami-calendar/title :itonami-calendar/startI64 :itonami-calendar/endI64 :itonami-calendar/isoStart :itonami-calendar/isoEnd :itonami-calendar/durationPositive])
-    (:invariant "At most 8 nominal events with keyword IDs and signed-i64 time coordinates; updates are persistent; event duration must be positive; the clos")
-    (:meaning "Governs the cardinality and representation constraints of the bounded Kotoba event model"))
+    (:required [:itonami-calendar/entityId :itonami-calendar/title :itonami-calendar/startTimestamp :itonami-calendar/endTimestamp :itonami-calendar/durationMinutes :itonami-calendar/isRecurring])
+    (:invariant "At most 8 nominal events with keyword IDs and signed-i64 time coordinates; updates are persistent and event duration must be positive.")
+    (:meaning "Core domain model"))
 
   (class :itonami-calendar/CalendarAttendee
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-calendar/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-calendar/entityId)
-    (:required [:itonami-calendar/entityId :itonami-calendar/attendeeName :itonami-calendar/attendeeRole :itonami-calendar/responseStatus])
-    (:invariant "A missing artifact throws rather than falling back; the host reads two maps, refuses an absent instant (:i64 has no absence), and ranks four")
-    (:meaning "Decides whether two events share an instant using the shipped model.kotoba/overlaps? core"))
+    (:required [:itonami-calendar/entityId :itonami-calendar/displayName :itonami-calendar/responseStatus :itonami-calendar/isOrganizer])
+    (:invariant "Two events overlap if and only if they share an instant; a missing instant is refused because :i64 has no absence.")
+    (:meaning "Decision oracle"))
 
   (class :itonami-calendar/CalendarResource
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-calendar/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-calendar/entityId)
-    (:required [:itonami-calendar/entityId :itonami-calendar/resourceName :itonami-calendar/resourceType :itonami-calendar/capacity :itonami-calendar/isAvailable])
-    (:invariant "A missing artifact throws rather than falling back; the host still handles ISO time strings, titles, attendees, and resource links from the")
-    (:meaning "Decides whether an event occupies any time using the shipped validate.kotoba/event-valid core"))
-
-  (class :itonami-calendar/OverlapCheck
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-calendar/DomainGovernedArtifact])
-    (:primary-key :itonami-calendar/entityId)
-    (:required [:itonami-calendar/entityId :itonami-calendar/eventAid :itonami-calendar/eventBid :itonami-calendar/overlaps :itonami-calendar/rankedInstants :itonami-calendar/checkedAt])
-    (:invariant "ISO time strings, titles, attendees, and resource links are not silently narrowed; those domains remain authoritative in the CLJC model.")
-    (:meaning "Marks the boundary between the bounded Kotoba profile and the authoritative open-schema CLJC model"))
+    (:required [:itonami-calendar/entityId :itonami-calendar/resourceName :itonami-calendar/capacity :itonami-calendar/isAvailable :itonami-calendar/lastUpdated])
+    (:invariant "Event duration must be strictly positive; zero or negative durations are rejected by the Kotoba validate core.")
+    (:meaning "Admission gate"))
 
   (class :itonami-calendar/ValidationRule
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-calendar/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-calendar/entityId)
-    (:required [:itonami-calendar/entityId :itonami-calendar/ruleName :itonami-calendar/kotobaCore :itonami-calendar/hostFallback :itonami-calendar/throwsOnMissing])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Kotoba-validated rule (event validity or overlap detection) executed from shipped .kotoba artifacts."))
+    (:required [:itonami-calendar/entityId :itonami-calendar/ruleName :itonami-calendar/ruleSource :itonami-calendar/isEnforced])
+    (:invariant "The closed graph requires no host capability; all decisions are made within the Kotoba bounded profile.")
+    (:meaning "Structural constraint"))
 
   (class :itonami-calendar/ConformanceTest
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-calendar/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-calendar/entityId)
-    (:required [:itonami-calendar/entityId :itonami-calendar/testName :itonami-calendar/testSuite :itonami-calendar/passed :itonami-calendar/lastRunAt])
+    (:required [:itonami-calendar/entityId :itonami-calendar/testName :itonami-calendar/kotobaResult :itonami-calendar/hostResult :itonami-calendar/parityAchieved :itonami-calendar/runTimestamp])
+    (:invariant "ISO time strings, titles, attendees, and resource links remain in the open-schema CLJC model and are not silently narrowed by the bounded Ko")
+    (:meaning "Domain separation"))
+
+  (class :itonami-calendar/OverlapCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-calendar/entityId)
+    (:required [:itonami-calendar/entityId :itonami-calendar/eventAid :itonami-calendar/eventBid :itonami-calendar/overlaps :itonami-calendar/overlapMinutes :itonami-calendar/checkedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Kotoba conformance test record validating model and oracle behavior against the bounded profile."))
+    (:meaning "A record of an overlap detection between two calendar events, decided by the Kotoba model.kotoba/overlaps? rule."))
 
   (relation :itonami-calendar/eventHasAttendee
     (:from :itonami-calendar/CalendarEvent)
@@ -68,49 +76,61 @@
     (:to :itonami-calendar/CalendarResource)
     (:foreign-key :itonami-calendar/entityId))
 
-  (relation :itonami-calendar/overlapCheckComparesEvents
+  (relation :itonami-calendar/eventSubjectToRule
+    (:from :itonami-calendar/CalendarEvent)
+    (:to :itonami-calendar/ValidationRule)
+    (:foreign-key :itonami-calendar/entityId))
+
+  (relation :itonami-calendar/conformanceTestCoversRule
+    (:from :itonami-calendar/ConformanceTest)
+    (:to :itonami-calendar/ValidationRule)
+    (:foreign-key :itonami-calendar/entityId))
+
+  (relation :itonami-calendar/overlapCheckInvolvesEvent
     (:from :itonami-calendar/OverlapCheck)
     (:to :itonami-calendar/CalendarEvent)
     (:foreign-key :itonami-calendar/entityId))
 
-  (relation :itonami-calendar/validationRuleGovernsEvent
-    (:from :itonami-calendar/ValidationRule)
-    (:to :itonami-calendar/CalendarEvent)
-    (:foreign-key :itonami-calendar/entityId))
+  (cross-relation :itonami-calendar/itonamiCalendarToRepositoryAnchor
+    (:from :itonami-calendar/CalendarEvent)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-calendar/repositoryAnchorId))
 
-  (relation :itonami-calendar/conformanceTestValidatesRule
-    (:from :itonami-calendar/ConformanceTest)
-    (:to :itonami-calendar/ValidationRule)
-    (:foreign-key :itonami-calendar/entityId))
+  (cross-relation :itonami-calendar/itonamiCalendarToCanonicalParent
+    (:from :itonami-calendar/CalendarEvent)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-calendar/canonicalTargetId))
 
   (action :itonami-calendar/create-calendar-event
     (:target :itonami-calendar/CalendarEvent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new bounded calendar event with keyword ID and signed-i64 time coordinates, enforcing positive duration."))
+    (:meaning "Creates a new calendar event with positive duration, validated against Kotoba model invariants."))
+
+  (action :itonami-calendar/assign-resource-to-event
+    (:target :itonami-calendar/CalendarEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a CalendarResource to a CalendarEvent, checking capacity and availability constraints."))
 
   (action :itonami-calendar/check-event-overlap
     (:target :itonami-calendar/OverlapCheck)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute the Kotoba oracle overlap check between two events, ranking four instants into the guest domain."))
-
-  (action :itonami-calendar/assign-resource-to-event
-    (:target :itonami-calendar/CalendarResource)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Link a bookable resource to a calendar event for scheduling purposes."))
-
-  (action :itonami-calendar/run-conformance-test
-    (:target :itonami-calendar/ConformanceTest)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Execute a Kotoba conformance test suite and record pass/fail status."))
+    (:meaning "Executes the Kotoba model.kotoba/overlaps? rule between two events and records the result."))
 
   (action :itonami-calendar/register-validation-rule
     (:target :itonami-calendar/ValidationRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a Kotoba-validated rule with its core artifact path and host fallback configuration."))
+    (:meaning "Registers a new Kotoba-sourced validation rule for event admission governance."))
+
+  (action :itonami-calendar/run-conformance-test
+    (:target :itonami-calendar/ConformanceTest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a Kotoba oracle vs CLJC host parity test and records the outcome."))
 
 )

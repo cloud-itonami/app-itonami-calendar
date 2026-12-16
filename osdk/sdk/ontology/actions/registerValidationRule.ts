@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerValidationRule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,16 +47,22 @@ export namespace registerValidationRule {
       nullable: false;
       type: 'string';
     };
-    hostFallback: {
-      displayName: 'HostFallback';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    kotobaCore: {
-      displayName: 'KotobaCore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     ruleName: {
@@ -59,11 +71,11 @@ export namespace registerValidationRule {
       nullable: false;
       type: 'string';
     };
-    throwsOnMissing: {
-      displayName: 'ThrowsOnMissing';
+    ruleSource: {
+      displayName: 'RuleSource';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,11 @@ export namespace registerValidationRule {
   };
 
   /**
-   * Register a Kotoba-validated rule with its core artifact path and host fallback configuration.
+   * Registers a new Kotoba-sourced validation rule for event admission governance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +107,15 @@ export namespace registerValidationRule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hostFallback: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly kotobaCore: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ruleName: ActionParam.PrimitiveType<'string'>;
 
-    readonly throwsOnMissing?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ruleSource: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace registerValidationRule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a Kotoba-validated rule with its core artifact path and host fallback configuration.
+     * Registers a new Kotoba-sourced validation rule for event admission governance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerValidationRule.Params,
@@ -124,28 +140,30 @@ export namespace registerValidationRule {
 }
 
 /**
- * Register a Kotoba-validated rule with its core artifact path and host fallback configuration.
+ * Registers a new Kotoba-sourced validation rule for event admission governance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hostFallback
- * @param {ActionParam.PrimitiveType<"string">} kotobaCore
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} ruleName
- * @param {ActionParam.PrimitiveType<"boolean">} [throwsOnMissing]
+ * @param {ActionParam.PrimitiveType<"string">} ruleSource
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerValidationRule extends ActionDefinition<registerValidationRule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerValidationRule';
-    description: 'Register a Kotoba-validated rule with its core artifact path and host fallback configuration.';
+    description: 'Registers a new Kotoba-sourced validation rule for event admission governance.';
     displayName: 'Register Validation Rule';
     modifiedEntities: {
       ValidationRule: {

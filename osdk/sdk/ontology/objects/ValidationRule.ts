@@ -18,24 +18,32 @@ import type {
 
 export namespace ValidationRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hostFallback'
-    | 'kotobaCore'
+    | 'isEnforced'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleName'
-    | 'throwsOnMissing'
+    | 'ruleSource'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedEvents: CalendarEvent.ObjectSet;
-    readonly parentTest: $SingleLinkAccessor<ConformanceTest>;
+    readonly governingEvent: $SingleLinkAccessor<CalendarEvent>;
+    readonly testedBy: $SingleLinkAccessor<ConformanceTest>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +77,21 @@ export namespace ValidationRule {
     /**
      *   property status: active
      *
-     *   display name: 'HostFallback'
+     *   display name: 'IsEnforced'
      */
-    readonly hostFallback: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KotobaCore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kotobaCore: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +101,9 @@ export namespace ValidationRule {
     /**
      *   property status: active
      *
-     *   display name: 'ThrowsOnMissing'
+     *   display name: 'RuleSource'
      */
-    readonly throwsOnMissing: $PropType['boolean'] | undefined;
+    readonly ruleSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +146,7 @@ export interface ValidationRule extends $ObjectTypeDefinition {
     strictProps: ValidationRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ValidationRule';
-    description: 'A Kotoba-validated rule (event validity or overlap detection) executed from shipped .kotoba artifacts.';
+    description: 'A Kotoba-validated rule governing event admission, sourced from model.kotoba or validate.kotoba cores.';
     displayName: 'Validation Rule';
     icon: {
       type: 'blueprint';
@@ -141,19 +155,25 @@ export interface ValidationRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedEvents: $ObjectMetadata.Link<CalendarEvent, true>;
-      parentTest: $ObjectMetadata.Link<ConformanceTest, false>;
+      governingEvent: $ObjectMetadata.Link<CalendarEvent, false>;
+      testedBy: $ObjectMetadata.Link<ConformanceTest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +207,21 @@ export interface ValidationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HostFallback'
+       *   display name: 'IsEnforced'
        */
-      hostFallback: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KotobaCore'
+       *   display name: 'OntologyVerificationState'
        */
-      kotobaCore: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +231,9 @@ export interface ValidationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ThrowsOnMissing'
+       *   display name: 'RuleSource'
        */
-      throwsOnMissing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ruleSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

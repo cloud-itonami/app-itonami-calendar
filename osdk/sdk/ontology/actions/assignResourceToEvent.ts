@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignResourceToEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capacity: {
-      displayName: 'Capacity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +23,23 @@ export namespace assignResourceToEvent {
       nullable: false;
       type: 'timestamp';
     };
+    durationMinutes: {
+      displayName: 'DurationMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    endTimestamp: {
+      displayName: 'EndTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,20 +59,32 @@ export namespace assignResourceToEvent {
       nullable: false;
       type: 'string';
     };
-    isAvailable: {
-      displayName: 'IsAvailable';
+    isRecurring: {
+      displayName: 'IsRecurring';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    resourceName: {
-      displayName: 'ResourceName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    resourceType: {
-      displayName: 'ResourceType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startTimestamp: {
+      displayName: 'StartTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    title: {
+      displayName: 'Title';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,14 +104,18 @@ export namespace assignResourceToEvent {
   };
 
   /**
-   * Link a bookable resource to a calendar event for scheduling purposes.
+   * Links a CalendarResource to a CalendarEvent, checking capacity and availability constraints.
    */
   export interface Params {
-    readonly capacity: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly durationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly endTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +123,15 @@ export namespace assignResourceToEvent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRecurring?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly resourceName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resourceType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace assignResourceToEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Link a bookable resource to a calendar event for scheduling purposes.
+     * Links a CalendarResource to a CalendarEvent, checking capacity and availability constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignResourceToEvent.Params,
@@ -124,31 +156,35 @@ export namespace assignResourceToEvent {
 }
 
 /**
- * Link a bookable resource to a calendar event for scheduling purposes.
+ * Links a CalendarResource to a CalendarEvent, checking capacity and availability constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} capacity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [durationMinutes]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} endTimestamp
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"string">} resourceName
- * @param {ActionParam.PrimitiveType<"string">} resourceType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRecurring]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignResourceToEvent extends ActionDefinition<assignResourceToEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignResourceToEvent';
-    description: 'Link a bookable resource to a calendar event for scheduling purposes.';
+    description: 'Links a CalendarResource to a CalendarEvent, checking capacity and availability constraints.';
     displayName: 'Assign Resource to Event';
     modifiedEntities: {
-      CalendarResource: {
+      CalendarEvent: {
         created: true;
         modified: false;
       };

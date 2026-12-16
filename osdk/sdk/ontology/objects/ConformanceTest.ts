@@ -17,23 +17,33 @@ import type {
 
 export namespace ConformanceTest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastRunAt'
-    | 'passed'
+    | 'hostResult'
+    | 'kotobaResult'
+    | 'ontologyVerificationState'
+    | 'parityAchieved'
+    | 'repositoryAnchorId'
+    | 'runTimestamp'
     | 'testName'
-    | 'testSuite'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedRules: ValidationRule.ObjectSet;
+    readonly coveredRules: ValidationRule.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +77,45 @@ export namespace ConformanceTest {
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'HostResult'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly hostResult: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'KotobaResult'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly kotobaResult: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParityAchieved'
+     */
+    readonly parityAchieved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunTimestamp'
+     */
+    readonly runTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TestName'
      */
     readonly testName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TestSuite'
-     */
-    readonly testSuite: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface ConformanceTest extends $ObjectTypeDefinition {
     strictProps: ConformanceTest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConformanceTest';
-    description: 'A Kotoba conformance test record validating model and oracle behavior against the bounded profile.';
+    description: 'A test record validating parity between Kotoba oracle decisions and CLJC host implementations.';
     displayName: 'Conformance Test';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface ConformanceTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedRules: $ObjectMetadata.Link<ValidationRule, true>;
+      coveredRules: $ObjectMetadata.Link<ValidationRule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +218,45 @@ export interface ConformanceTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'HostResult'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hostResult: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'KotobaResult'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kotobaResult: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParityAchieved'
+       */
+      parityAchieved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunTimestamp'
+       */
+      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TestName'
        */
       testName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TestSuite'
-       */
-      testSuite: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

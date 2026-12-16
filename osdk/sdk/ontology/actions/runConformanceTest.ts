@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runConformanceTest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +47,44 @@ export namespace runConformanceTest {
       nullable: false;
       type: 'string';
     };
-    lastRunAt: {
-      displayName: 'LastRunAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    passed: {
-      displayName: 'Passed';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    testName: {
-      displayName: 'TestName';
+    hostResult: {
+      displayName: 'HostResult';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    testSuite: {
-      displayName: 'TestSuite';
+    kotobaResult: {
+      displayName: 'KotobaResult';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parityAchieved: {
+      displayName: 'ParityAchieved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runTimestamp: {
+      displayName: 'RunTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    testName: {
+      displayName: 'TestName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +104,11 @@ export namespace runConformanceTest {
   };
 
   /**
-   * Execute a Kotoba conformance test suite and record pass/fail status.
+   * Executes a Kotoba oracle vs CLJC host parity test and records the outcome.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace runConformanceTest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly hostResult: ActionParam.PrimitiveType<'string'>;
 
-    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+    readonly kotobaResult: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parityAchieved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly testName: ActionParam.PrimitiveType<'string'>;
-
-    readonly testSuite: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace runConformanceTest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a Kotoba conformance test suite and record pass/fail status.
+     * Executes a Kotoba oracle vs CLJC host parity test and records the outcome.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runConformanceTest.Params,
@@ -124,28 +156,32 @@ export namespace runConformanceTest {
 }
 
 /**
- * Execute a Kotoba conformance test suite and record pass/fail status.
+ * Executes a Kotoba oracle vs CLJC host parity test and records the outcome.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
- * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"string">} hostResult
+ * @param {ActionParam.PrimitiveType<"string">} kotobaResult
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [parityAchieved]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [runTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} testName
- * @param {ActionParam.PrimitiveType<"string">} testSuite
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runConformanceTest extends ActionDefinition<runConformanceTest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runConformanceTest';
-    description: 'Execute a Kotoba conformance test suite and record pass/fail status.';
+    description: 'Executes a Kotoba oracle vs CLJC host parity test and records the outcome.';
     displayName: 'Run Conformance Test';
     modifiedEntities: {
       ConformanceTest: {
